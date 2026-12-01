@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101827">
+<title>Pakistan VIP Scalper — Free MVP</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d2e;--line:#26364b;--muted:#9aabc0;--green:#39d98a;--red:#ff6678;--gold:#f5c96a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef4fb;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:18px 16px 12px;background:linear-gradient(135deg,#14243b,#0b1220);border-bottom:1px solid var(--line)}
+h1{font-size:20px;margin:0 0 5px;letter-spacing:.3px}.sub{font-size:12px;color:var(--muted)}
+main{max-width:850px;margin:auto;padding:14px;display:grid;gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.stat{background:#0d1726;border-radius:10px;padding:10px}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{font-size:16px}
+button{border:0;border-radius:10px;padding:12px 15px;font-weight:700;background:#2a9d68;color:white;font-size:14px}
+button.secondary{background:#26364b;color:#eaf2fb}button:disabled{opacity:.5}
+.pill{font-size:11px;padding:5px 8px;border-radius:99px;background:#26364b;color:#d9e5f2}.good{color:var(--green)}.bad{color:var(--red)}.muted{color:var(--muted)}
+.signal{border-left:4px solid var(--gold)}.signal.buy{border-left-color:var(--green)}.signal.sell{border-left-color:var(--red)}
+.price{font-size:23px;font-weight:800;margin:8px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kv{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #223149;font-size:13px}
+input{width:95px;background:#0b1626;border:1px solid var(--line);border-radius:8px;color:white;padding:8px}
+#status{font-size:12px;color:var(--muted);line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid #26364b}th{color:var(--muted);font-weight:600}
+.note{font-size:12px;color:var(--muted);line-height:1.55}
+footer{padding:5px 16px 25px;color:var(--muted);font-size:11px;text-align:center}
+@media(min-width:650px){.statgrid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><div><h1>🇵🇰 PAKISTAN VIP SCALPER</h1><div class="sub">Free mobile MVP · Binance USDT-M public market data · Signal-only</div></div><span class="pill" id="live">CONNECTING</span></div>
+</header>
+<main>
+  <section class="card">
+    <div class="row"><div><b>Live market scanner</b><div class="sub">Scans liquid USDT perpetual pairs; no API key needed.</div></div><button id="scanBtn">Scan now</button></div>
+    <div class="statgrid">
+      <div class="stat"><small>Eligible pairs</small><b id="pairCount">—</b></div>
+      <div class="stat"><small>Pairs analysed</small><b id="analysed">—</b></div>
+      <div class="stat"><small>Market feed</small><b id="feed">Starting</b></div>
+      <div class="stat"><small>Last scan</small><b id="lastScan">—</b></div>
+    </div>
+    <p id="status">Connecting to Binance Futures public data…</p>
+  </section>
+
+  <section class="card">
+    <div class="row"><b>Best confirmed setup</b><span class="pill" id="signalState">WAITING</span></div>
+    <div id="bestSignal" class="note" style="padding-top:12px">No signal yet. The scanner will show NO TRADE unless its initial rules pass.</div>
+  </section>
+
+  <section class="card">
+    <div class="row"><b>Scanner ranking</b><span class="sub">Top liquid candidates</span></div>
+    <div style="overflow-x:auto;margin-top:8px">
+      <table><thead><tr><th>Pair</th><th>24h quote vol</th><th>15m trend</th><th>Setup</th><th>Score</th></tr></thead><tbody id="ranking"><tr><td colspan="5" class="muted">Waiting for data…</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="card">
+    <b>Risk calculator (manual reference)</b>
+    <div class="grid2" style="margin-top:10px">
+      <label class="note">Demo balance (USDT)<br><input id="balance" type="number" value="" placeholder="Enter USDT" min="1"></label>
+      <label class="note">Risk per idea (%)<br><input id="risk" type="number" value="0.5" min="0.1" max="2" step="0.1"></label>
+    </div>
+    <p id="riskOutput" class="note">Enter your demo balance and risk to calculate an illustrative maximum loss.</p>
+  </section>
+
+  <section class="card">
+    <b>How to use</b>
+    <ol class="note">
+      <li>Keep this page open while scanning. Mobile browsers may pause it in the background.</li>
+      <li>Wait for a clearly labelled BUY or SELL setup. Otherwise, do not trade.</li>
+      <li>Check the same pair and price on your competition platform before acting.</li>
+      <li>Use the stop-loss and position size only after checking the platform's contract rules, fees and leverage.</li>
+    </ol>
+    <p class="note">This first version is a screening prototype, not an AI model and not a proven profitable strategy. The score is a rule score, not a win probability. Never treat it as a guaranteed signal.</p>
+  </section>
+</main>
+<footer>Unofficial independent tool. Not affiliated with Binance. No trade execution, no API keys, no deposits.</footer>
+<script>
+const API='https://fapi.binance.com';
+let symbols=[], tickers={}, ws=null, scanning=false, lastRows=[];
+const $=id=>document.getElementById(id);
+const fmt=n=>Number(n).toLocaleString(undefined,{maximumFractionDigits:6});
+function setStatus(s){$('status').textContent=s}
+async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
+async function init(){
+  try{
+    const info=await getJSON(API+'/fapi/v1/exchangeInfo');
+    symbols=info.symbols.filter(s=>s.status==='TRADING'&&s.contractType==='PERPETUAL'&&s.quoteAsset==='USDT').map(s=>s.symbol);
+    $('pairCount').textContent=symbols.length;
+    connectWS();setStatus('Market list loaded. Connecting live ticker stream…');
+    await scan();
+  }catch(e){$('live').textContent='OFFLINE';setStatus('Could not load Binance public data: '+e.message+'. Check internet or try again later.')}
+}
+function connectWS(){
+  try{
+    ws=new WebSocket('wss://fstream.binance.com/ws/!ticker@arr');
+    ws.onopen=()=>{$('live').textContent='LIVE FEED';$('live').className='pill good';$('feed').textContent='Connected'};
+    ws.onmessage=e=>{try{const arr=JSON.parse(e.data);for(const t of arr)if(t.s&&t.s.endsWith('USDT'))tickers[t.s]=t;}catch(_){}};
+    ws.onclose=()=>{$('live').textContent='RECONNECTING';$('feed').textContent='Retrying';setTimeout(connectWS,4000)};
+    ws.onerror=()=>{try{ws.close()}catch(_){}};
+  }catch(e){$('feed').textContent='Unavailable'}
+}
+function ema(vals,p){if(vals.length<p)return null;let k=2/(p+1),v=vals.slice(0,p).reduce((a,b)=>a+b,0)/p;for(let i=p;i<vals.length;i++)v=vals[i]*k+v*(1-k);return v}
+function rsi(vals,p=14){if(vals.length<=p)return 50;let g=0,l=0;for(let i=vals.length-p;i<vals.length;i++){let d=vals[i]-vals[i-1];if(d>0)g+=d;else l-=d}if(l===0)return 100;return 100-100/(1+g/l)}
+async function klines(sym,interval,limit=80){return getJSON(`${API}/fapi/v1/klines?symbol=${sym}&interval=${interval}&limit=${limit}`)}
+function analyse(sym,k15,k5,k3,t){
+  const closes15=k15.map(x=>+x[4]), closes5=k5.map(x=>+x[4]), closes3=k3.map(x=>+x[4]);
+  const e20=ema(closes15,20),e50=ema(closes15,50);
+  const trend=e20>e50?'UP':e20<e50?'DOWN':'FLAT';
+  const c=k5.slice(0,-1), last=c[c.length-1], prev=c[c.length-2];
+  const highs=c.slice(-12,-1).map(x=>+x[2]),lows=c.slice(-12,-1).map(x=>+x[3]);
+  const lastClose=+last[4],lastHigh=+last[2],lastLow=+last[3];
+  const sweepLow=lastLow<Math.min(...lows)&&lastClose>Math.min(...lows);
+  const sweepHigh=lastHigh>Math.max(...highs)&&lastClose<Math.max(...highs);
+  const bullBreak=lastClose>Math.max(...highs),bearBreak=lastClose<Math.min(...lows);
+  const vAvg=c.slice(-21,-1).reduce((a,x)=>a+(+x[5]),0)/20,volOK=(+last[5])>vAvg*1.15;
+  const r=rsi(closes3),e9=ema(closes3,9),e21=ema(closes3,21);
+  const px=+k3[k3.length-2][4]; // last closed 3m candle
+  const bullFVG=+k3[k3.length-2][3]>+k3[k3.length-4][2];
+  const bearFVG=+k3[k3.length-2][2]<+k3[k3.length-4][3];
+  let buy=0,sell=0;
+  if(trend==='UP')buy+=20;if(trend==='DOWN')sell+=20;
+  if(sweepLow)buy+=20;if(sweepHigh)sell+=20;
+  if(bullBreak)buy+=15;if(bearBreak)sell+=15;
+  if(volOK){buy+=10;sell+=10}
+  if(e9>e21&&r>50&&r<75)buy+=15;
+  if(e9<e21&&r<50&&r>25)sell+=15;
+  if(bullFVG)buy+=10;if(bearFVG)sell+=10;
+  const spread= t?((+t.a-(+t.b))/(+t.c))*10000:999;
+  if(spread<8){buy+=10;sell+=10}
+  let side='NO TRADE',score=Math.max(buy,sell);
+  if(buy>=70&&buy>sell&&trend==='UP'&&(sweepLow||bullBreak))side='BUY';
+  if(sell>=70&&sell>buy&&trend==='DOWN'&&(sweepHigh||bearBreak))side='SELL';
+  const atr=k3.slice(-15,-1).reduce((a,x)=>a+(+x[2]- +x[3]),0)/14;
+  let entry=px,sl=null,tp1=null,tp2=null,tp3=null;
+  if(side==='BUY'){sl=Math.min(...k3.slice(-8,-1).map(x=>+x[3]))-atr*.15;let risk=entry-sl;tp1=entry+risk;tp2=entry+2*risk;tp3=entry+3*risk}
+  if(side==='SELL'){sl=Math.max(...k3.slice(-8,-1).map(x=>+x[2]))+atr*.15;let risk=sl-entry;tp1=entry-risk;tp2=entry-2*risk;tp3=entry-3*risk}
+  return {sym,side,score,trend,spread,vol:+t?.q||0,entry,sl,tp1,tp2,tp3,rsi:r,sweepLow,sweepHigh,volOK};
+}
+async function scan(){
+ if(scanning)return;scanning=true;$('scanBtn').disabled=true;setStatus('Scanning liquid USDT perpetual pairs…');
+ try{
+  let ranked=Object.values(tickers).filter(t=>symbols.includes(t.s)&&+t.q>0).sort((a,b)=>+b.q- +a.q).slice(0,18);
+  if(!ranked.length){const all=await getJSON(API+'/fapi/v1/ticker/24hr');ranked=all.filter(t=>symbols.includes(t.symbol)).sort((a,b)=>+b.quoteVolume- +a.quoteVolume).slice(0,18).map(t=>({s:t.symbol,q:t.quoteVolume,c:t.lastPrice,b:t.bidPrice,a:t.askPrice}))}
+  const out=[];
+  for(const t of ranked){
+   try{const [a,b,c]=await Promise.all([klines(t.s,'15m'),klines(t.s,'5m'),klines(t.s,'3m')]);out.push(analyse(t.s,a,b,c,t));}
+   catch(e){/* skip individual unavailable pair */}
+  }
+  out.sort((a,b)=>(b.side!=='NO TRADE')-(a.side!=='NO TRADE')||b.score-a.score||b.vol-a.vol);
+  lastRows=out;$('analysed').textContent=out.length;$('lastScan').textContent=new Date().toLocaleTimeString();
+  $('ranking').innerHTML=out.slice(0,12).map(x=>`<tr><td><b>${x.sym}</b></td><td>${(x.vol/1e6).toFixed(1)}M</td><td>${x.trend}</td><td class="${x.side==='BUY'?'good':x.side==='SELL'?'bad':''}">${x.side}</td><td>${x.score}/100</td></tr>`).join('')||'<tr><td colspan="5">No data</td></tr>';
+  const best=out.find(x=>x.side!=='NO TRADE');
+  if(best)renderSignal(best);else{$('signalState').textContent='NO TRADE';$('bestSignal').textContent='No setup passed all initial filters. Waiting is a valid decision.'}
+  setStatus(`Scan complete. Analysed ${out.length} liquid pairs. Refreshes approximately every 60 seconds while page remains active.`);
+ }catch(e){setStatus('Scan error: '+e.message+'. Try Scan now in a moment.')}
+ finally{scanning=false;$('scanBtn').disabled=false}
+}
+function renderSignal(x){
+ $('signalState').textContent=x.side+' · '+x.score+'/100';
+ $('bestSignal').innerHTML=`<div class="signal ${x.side.toLowerCase()} card"><div class="row"><b>${x.sym}</b><span class="pill">${x.side} · RULE SCORE ${x.score}/100</span></div>
+ <div class="price">${fmt(x.entry)}</div><div class="sub">Indicative entry reference · latest closed 3m candle</div>
+ <div class="kv"><span>Stop loss</span><b class="bad">${fmt(x.sl)}</b></div>
+ <div class="kv"><span>TP1</span><b class="good">${fmt(x.tp1)}</b></div><div class="kv"><span>TP2</span><b class="good">${fmt(x.tp2)}</b></div><div class="kv"><span>TP3</span><b class="good">${fmt(x.tp3)}</b></div>
+ <div class="kv"><span>15m trend / 3m RSI</span><b>${x.trend} / ${x.rsi.toFixed(1)}</b></div>
+ <div class="kv"><span>Spread estimate</span><b>${x.spread.toFixed(1)} bps</b></div>
+ <p class="note">Rule-based screening result, not a validated probability. Recheck live price, order book, fees and platform rules before any manual trade.</p></div>`;
+}
+function calcRisk(){const b=+$('balance').value,r=+$('risk').value/100;$('riskOutput').textContent=b>0?`Illustrative maximum planned loss: ${fmt(b*r)} USDT (${(r*100).toFixed(2)}% of balance). This is not position size; position size also requires entry, stop distance, contract multiplier and fees.`:'Enter the demo balance in USDT shown by your competition platform. Do not guess the PKR-to-USDT conversion.'}
+$('scanBtn').onclick=scan;$('balance').oninput=calcRisk;$('risk').oninput=calcRisk;calcRisk();
+init();setInterval(()=>{if(document.visibilityState==='visible')scan()},60000);
+</script>
+</body></html>
